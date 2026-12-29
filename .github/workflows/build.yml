@@ -16,8 +16,8 @@ jobs:
         id: build
         with:
           path: ${{ matrix.mod }}
-          # matches SDL Mod v1.1.0, newer bindings don't build with it
-          bindings-ref: e9aaed407bd29fbf2fa91cc20d600be609ddc9aa
+          # last bindings that still build SDL Mod v1.1.0
+          bindings-ref: 3cb8b7f7e1a699f6862bf1b2a4f7c0dfd66188aa
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.mod }}
