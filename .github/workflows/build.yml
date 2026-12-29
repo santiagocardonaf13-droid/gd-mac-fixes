@@ -1,0 +1,22 @@
+name: Build mods
+on:
+  workflow_dispatch:
+  push:
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        mod: [clean-video-options, sdl-mod]
+    name: ${{ matrix.mod }}
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: geode-sdk/build-geode-mod@main
+        id: build
+        with:
+          path: ${{ matrix.mod }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.mod }}
+          path: ${{ steps.build.outputs.build-output }}/*.geode

@@ -1,0 +1,9 @@
+{
+	"geode": "6.2.0",
+	"gd": { "mac": "2.2091" },
+	"id": "santiago.clean-video-options",
+	"name": "Clean Video Options",
+	"version": "v1.0.0",
+	"developer": "Santiago",
+	"description": "Hides the Borderless options that do nothing with SDL Mod on Mac."
+}
